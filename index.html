@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Dashboard - Customer Management</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="logged-out">
+
+<!-- LOGIN PAGE -->
+
+<div class="login-screen">
+
+    <div class="login-box">
+
+        <h2>Dashborad</h2>
+
+        <p>Customer Management System</p>
+
+        <form id="loginForm">
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit">
+                Login
+            </button>
+
+            <div class="login-error" id="loginError"></div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+<div class="sidebar-header">
+    <h3>Dashboard</h3>
+    <span onclick="toggleSidebar()">✕</span>
+</div>
+
+<div class="sidebar-menu">
+
+    <div class="menu-heading">MAIN MENU</div>
+
+    <a href="#" data-page="dashboard" class="active">🏠 Dashboard</a>
+
+    <a href="#" data-page="customers">👥 Customers</a>
+
+    <a href="#" data-page="records">📋 Customer Records</a>
+
+    <div class="menu-heading">MANAGEMENT</div>
+
+    <a href="#" data-page="reports">📊 Reports</a>
+
+    <a href="#" data-page="settings">⚙️ Settings</a>
+
+    <div class="menu-heading">ACCOUNT</div>
+
+    <a href="#" data-page="profile">👤 My Profile</a>
+
+   <a href="javascript:void(0)" onclick="logout(event)">
+    🚪 Logout
+</a>
+
+
+</div>
+
+
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="navbar">
+
+    <div class="menu" onclick="toggleSidebar()">☰</div>
+
+    <div class="profile" onclick="toggleProfile(event)">
+
+        <div class="avatar">MU</div>
+
+        <span id="navName">muneeb ahmad</span>
+
+        <span>⌄</span>
+
+        <div class="profile-dropdown" id="profileDropdown">
+
+            <strong id="dropdownName">muneeb ahmad</strong>
+
+            <p style="font-size:12px;color:gray;margin-top:5px">
+                Administrator
+            </p>
+
+            <hr style="margin:12px 0;border:0;border-top:1px solid #eee">
+
+            <a href="#" onclick="navigateTo('profile',event)">
+                👤 My Profile
+            </a>
+
+            <a href="#" onclick="logout(event)">
+                🚪 Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="content">
+
+    <div class="breadcrumb">
+        Dashboard / <span id="breadcrumbTitle">Dashboard</span>
+    </div>
+
+
+    <!-- DASHBOARD -->
+
+    <section class="page-section active" id="dashboard">
+
+        <div class="page-title">
+            <h2>Dashboard Overview</h2>
+            <p>Welcome to Dashboard Customer Management System.</p>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <small>Total Customers</small>
+                <h3 id="dashTotal">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <small>Total Cities</small>
+                <h3 id="dashCities">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <small>Total Agents</small>
+                <h3 id="dashAgents">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <small>System Status</small>
+                <h3 style="font-size:19px">Active</h3>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-header">Recent Customers</div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>CNIC</th>
+                            <th>City</th>
+                            <th>Agent Name</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentTable"></tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CUSTOMERS -->
+
+    <section class="page-section" id="customers">
+
+        <div class="page-title">
+            <h2>Customer Management</h2>
+            <p>Add, edit, view and manage customer records.</p>
+        </div>
+
+        <div class="card">
+
+            <div class="toolbar">
+
+                <button class="add-btn" onclick="openAddModal()">
+                    ＋ Add New Record
+                </button>
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search Name, CNIC, MSISDN..."
+                        oninput="currentPage=1;renderCustomers()"
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>CNIC</th>
+                            <th>MSISDN</th>
+                            <th>Age</th>
+                            <th>City</th>
+                            <th>Agent ID</th>
+                            <th>Agent Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customerTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <div class="pagination">
+
+                <span id="paginationInfo">0 records</span>
+
+                <div id="paginationButtons"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECORDS -->
+
+    <section class="page-section" id="records">
+
+        <div class="page-title">
+            <h2>Customer Records</h2>
+            <p>Complete list of registered customers.</p>
+        </div>
+
+        <div class="card">
+
+            <div class="card-header">All Customer Records</div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>CNIC</th>
+                            <th>MSISDN</th>
+                            <th>Age</th>
+                            <th>City</th>
+                            <th>Agent ID</th>
+                            <th>Agent Name</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recordsTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REPORTS -->
+
+    <section class="page-section" id="reports">
+
+        <div class="page-title">
+            <h2>Customer Reports</h2>
+            <p>City-wise and agent-wise customer reports.</p>
+        </div>
+
+        <div class="report-grid">
+
+            <div class="report-box">
+                <h3>City Wise Customers</h3>
+                <div id="cityReport"></div>
+            </div>
+
+            <div class="report-box">
+                <h3>Agent Wise Customers</h3>
+                <div id="agentReport"></div>
+            </div>
+
+        </div>
+
+        <br>
+
+        <button class="add-btn" onclick="exportCSV()">
+            Download Excel-Compatible CSV
+        </button>
+
+    </section>
+
+
+    <!-- SETTINGS -->
+
+    <section class="page-section" id="settings">
+
+        <div class="page-title">
+            <h2>Settings</h2>
+            <p>Manage CRM application settings.</p>
+        </div>
+
+        <div class="card">
+
+            <div class="card-header">General Settings</div>
+
+            <div style="padding:22px">
+
+                <label>Application Name</label>
+
+                <input id="appName"
+                value="EFU CRM"
+                style="width:100%;padding:11px;margin:10px 0 20px;border:1px solid #ddd">
+
+                <label>Administrator Name</label>
+
+                <input id="adminName"
+                value="muneeb ahmad"
+                style="width:100%;padding:11px;margin:10px 0 20px;border:1px solid #ddd">
+
+                <button class="add-btn" onclick="saveSettings()">
+                    Save Settings
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROFILE -->
+
+    <section class="page-section" id="profile">
+
+        <div class="page-title">
+            <h2>My Profile</h2>
+            <p>Administrator profile information.</p>
+        </div>
+
+        <div class="card">
+
+            <div style="padding:22px">
+
+                <label>Full Name</label>
+
+                <input id="profileName"
+                value="muneeb ahmad"
+                style="width:100%;padding:11px;margin:10px 0 20px;border:1px solid #ddd">
+
+                <label>Role</label>
+
+                <input value="Administrator" disabled
+                style="width:100%;padding:11px;margin:10px 0 20px;border:1px solid #ddd">
+
+                <button class="add-btn" onclick="saveProfile()">
+                    Update Profile
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<div class="footer">
+
+    <div>Developed By <strong>Mian Codes</strong></div>
+
+    <div>Version 1.0.0</div>
+
+</div>
+
+
+</div>
+
+<!-- ADD / EDIT MODAL -->
+
+<div class="modal" id="customerModal">
+
+<div class="modal-content">
+
+    <h3 id="modalTitle">Add New Customer</h3>
+
+    <form id="customerForm">
+
+        <input type="hidden" id="editId">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" id="firstName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" id="lastName" required>
+            </div>
+
+            <div class="form-group">
+                <label>CNIC *</label>
+                <input
+                    type="text"
+                    id="cnic"
+                    placeholder="00000-0000000-0"
+                    pattern="[0-9]{5}-[0-9]{7}-[0-9]"
+                    title="Format: 00000-0000000-0"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>MSISDN *</label>
+                <input
+                    type="tel"
+                    id="msisdn"
+                    placeholder="03XX-XXXXXXX"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" id="age" min="1" max="120">
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <input type="text" id="city">
+            </div>
+
+            <div class="form-group">
+                <label>Agent ID</label>
+                <input type="text" id="agentId">
+            </div>
+
+            <div class="form-group">
+                <label>Agent Name</label>
+                <input type="text" id="agentName">
+            </div>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button type="button" class="cancel-btn" onclick="closeModal()">
+                Cancel
+            </button>
+
+            <button type="submit" class="save-btn" id="saveButton">
+                Save Record
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+</div>
+
+<!-- VIEW MODAL -->
+
+<div class="modal" id="viewModal">
+
+<div class="modal-content">
+
+    <h3>Customer Information</h3>
+
+    <div class="details" id="customerDetails"></div>
+
+    <div class="modal-actions">
+
+        <button class="cancel-btn" onclick="closeViewModal()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<script src="script.js"></script>
+
+</body> </html>
